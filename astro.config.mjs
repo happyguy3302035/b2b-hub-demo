@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
-  site: 'https://b2b-hub-demo.pages.dev',
+  site: 'https://hub.primelayerai.uk',
   base: '/',
   integrations: [tailwind()],
   output: 'static',
