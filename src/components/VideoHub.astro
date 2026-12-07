@@ -1,0 +1,273 @@
+---
+interface Episode {
+  id: string;
+  number: string;
+  duration: string;
+  publishDate: string;
+  title: string;
+  summary: string;
+  youtubeId: string;
+  takeaways: string[];
+  speaker: {
+    name: string;
+    role: string;
+    company: string;
+    bio: string;
+    avatar: string;
+  };
+  whitepaper: {
+    title: string;
+    fileSize: string;
+    marketoFormId: string;
+    downloadUrl: string;
+  };
+}
+
+interface Props {
+  episodes: Episode[];
+}
+
+const { episodes } = Astro.props;
+const initialEpisode = episodes[0];
+---
+
+<section id="episodes" class="bg-slate-50 py-16 sm:py-24 border-b border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">
+          On-Demand Executive Broadcast
+        </span>
+        <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Featured Roundtable Sessions
+        </h2>
+      </div>
+      <p class="text-sm text-slate-600 max-w-md">
+        Select an episode below to watch the full official YouTube broadcast and download the accompanying technical whitepaper.
+      </p>
+    </div>
+
+    <!-- Episode Switcher Tabs (4 Episodes) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist" aria-label="Interview Episodes">
+      {episodes.map((ep, index) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          data-episode-tab
+          data-episode-index={index}
+          class:list={[
+            'episode-tab text-left rounded-lg border p-4 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-600',
+            index === 0
+              ? 'border-blue-600 bg-white shadow-md ring-1 ring-blue-600'
+              : 'border-slate-200 bg-white/70 hover:bg-white hover:border-slate-300'
+          ]}
+        >
+          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+            <span class="text-blue-600">{ep.number}</span>
+            <span class="text-slate-400">{ep.duration}</span>
+          </div>
+          <h3 class="mt-2 font-display text-sm font-bold text-slate-900 line-clamp-2">
+            {ep.title}
+          </h3>
+          <p class="mt-2 text-xs text-slate-500 truncate">
+            {ep.speaker.name} • {ep.speaker.company}
+          </p>
+        </button>
+      ))}
+    </div>
+
+    <!-- Main Video Theater & Active Episode Intelligence -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">
+      <!-- Left Column: Official YouTube Embed (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col">
+        <div class="relative w-full overflow-hidden rounded-lg bg-slate-950 aspect-video shadow-inner border border-slate-200">
+          <iframe
+            id="active-youtube-player"
+            class="absolute inset-0 h-full w-full"
+            src={`https://www.youtube.com/embed/${initialEpisode.youtubeId}?rel=0&modestbranding=1`}
+            title={initialEpisode.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- Speaker Mini-Bar below Player -->
+        <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+          <div class="flex items-center gap-3.5">
+            <img
+              id="active-speaker-avatar"
+              src={initialEpisode.speaker.avatar}
+              alt={initialEpisode.speaker.name}
+              class="h-11 w-11 rounded-full object-cover border border-slate-200"
+            />
+            <div>
+              <p id="active-speaker-name" class="text-sm font-bold text-slate-900">
+                {initialEpisode.speaker.name}
+              </p>
+              <p id="active-speaker-role" class="text-xs text-slate-500">
+                {initialEpisode.speaker.role}, {initialEpisode.speaker.company}
+              </p>
+            </div>
+          </div>
+          <span
+            id="active-publish-date"
+            class="hidden sm:inline-block rounded bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-600"
+          >
+            {initialEpisode.publishDate}
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Column: Episode Summary, Takeaways & Gated Whitepaper CTA (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-200 pt-6 lg:pt-0 lg:pl-8">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600">
+            <span id="active-ep-number">{initialEpisode.number}</span>
+            <span>•</span>
+            <span id="active-ep-duration">{initialEpisode.duration}</span>
+          </div>
+
+          <h3 id="active-ep-title" class="mt-2 font-display text-xl font-bold text-slate-900 leading-snug">
+            {initialEpisode.title}
+          </h3>
+
+          <p id="active-ep-summary" class="mt-3 text-sm leading-relaxed text-slate-600">
+            {initialEpisode.summary}
+          </p>
+
+          <div class="mt-5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900">
+              Key Executive Takeaways
+            </h4>
+            <ul id="active-ep-takeaways" class="mt-3 space-y-2.5 text-sm text-slate-700">
+              {initialEpisode.takeaways.map((point) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-1 h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Gated Whitepaper Card -->
+        <div class="mt-8 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-800">
+                Companion Whitepaper
+              </span>
+              <p id="active-wp-title" class="mt-1.5 text-sm font-bold text-slate-900">
+                {initialEpisode.whitepaper.title}
+              </p>
+              <p id="active-wp-meta" class="mt-0.5 text-xs text-slate-500">
+                {initialEpisode.whitepaper.fileSize}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="active-wp-download-btn"
+            data-open-gated-modal
+            data-episode-id={initialEpisode.id}
+            data-episode-number={initialEpisode.number}
+            data-wp-title={initialEpisode.whitepaper.title}
+            data-form-id={initialEpisode.whitepaper.marketoFormId}
+            class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded bg-[#0A0F1C] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-blue-600 transition-colors cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download Whitepaper (PDF)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Client-side Episode Switcher Controller -->
+<script is:inline define:vars={{ episodes }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('[data-episode-tab]');
+    const iframe = document.getElementById('active-youtube-player');
+    const speakerAvatar = document.getElementById('active-speaker-avatar');
+    const speakerName = document.getElementById('active-speaker-name');
+    const speakerRole = document.getElementById('active-speaker-role');
+    const publishDate = document.getElementById('active-publish-date');
+    const epNumber = document.getElementById('active-ep-number');
+    const epDuration = document.getElementById('active-ep-duration');
+    const epTitle = document.getElementById('active-ep-title');
+    const epSummary = document.getElementById('active-ep-summary');
+    const epTakeaways = document.getElementById('active-ep-takeaways');
+    const wpTitle = document.getElementById('active-wp-title');
+    const wpMeta = document.getElementById('active-wp-meta');
+    const wpBtn = document.getElementById('active-wp-download-btn');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-episode-index'));
+        const ep = episodes[idx];
+        if (!ep) return;
+
+        // Update Tab Active Styles
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('border-blue-600', 'bg-white', 'shadow-md', 'ring-1', 'ring-blue-600');
+          t.classList.add('border-slate-200', 'bg-white/70');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.remove('border-slate-200', 'bg-white/70');
+        tab.classList.add('border-blue-600', 'bg-white', 'shadow-md', 'ring-1', 'ring-blue-600');
+
+        // Update Official YouTube Embed URL
+        if (iframe) {
+          iframe.src = `https://www.youtube.com/embed/${ep.youtubeId}?rel=0&modestbranding=1`;
+          iframe.title = ep.title;
+        }
+
+        // Update Metadata
+        if (speakerAvatar) {
+          speakerAvatar.src = ep.speaker.avatar;
+          speakerAvatar.alt = ep.speaker.name;
+        }
+        if (speakerName) speakerName.textContent = ep.speaker.name;
+        if (speakerRole) speakerRole.textContent = `${ep.speaker.role}, ${ep.speaker.company}`;
+        if (publishDate) publishDate.textContent = ep.publishDate;
+        if (epNumber) epNumber.textContent = ep.number;
+        if (epDuration) epDuration.textContent = ep.duration;
+        if (epTitle) epTitle.textContent = ep.title;
+        if (epSummary) epSummary.textContent = ep.summary;
+
+        if (epTakeaways) {
+          epTakeaways.innerHTML = ep.takeaways
+            .map(
+              (point) => `
+              <li class="flex items-start gap-2.5">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>${point}</span>
+              </li>`
+            )
+            .join('');
+        }
+
+        if (wpTitle) wpTitle.textContent = ep.whitepaper.title;
+        if (wpMeta) wpMeta.textContent = ep.whitepaper.fileSize;
+        if (wpBtn) {
+          wpBtn.setAttribute('data-episode-id', ep.id);
+          wpBtn.setAttribute('data-episode-number', ep.number);
+          wpBtn.setAttribute('data-wp-title', ep.whitepaper.title);
+          wpBtn.setAttribute('data-form-id', ep.whitepaper.marketoFormId);
+        }
+      });
+    });
+  });
+</script>

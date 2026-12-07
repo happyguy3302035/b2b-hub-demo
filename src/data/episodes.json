@@ -1,0 +1,121 @@
+{
+  "campaign": {
+    "eyebrow": "GLOBAL EXECUTIVE LEADERSHIP SERIES 2026",
+    "title": "Architecting Resilient Enterprise AI at Scale",
+    "subtitle": "An exclusive four-part executive roundtable featuring global CTOs, Chief Risk Officers, and infrastructure pioneers on governing mission-critical intelligence.",
+    "gtmId": "GTM-XXXXXXX",
+    "linkedinPartnerId": "1234567",
+    "googleAdsId": "AW-123456789",
+    "privacyPolicyUrl": "#privacy-policy"
+  },
+  "episodes": [
+    {
+      "id": "ep-01",
+      "number": "EPISODE 01",
+      "duration": "24 MIN",
+      "publishDate": "OCTOBER 2026",
+      "title": "From Pilot Purgatory to Production: Sovereign AI Infrastructure",
+      "summary": "Why Fortune 500 technology leaders are moving away from monolithic cloud wrappers toward deterministic, multi-region inference architectures.",
+      "youtubeId": "M7lc1UVf-VE",
+      "takeaways": [
+        "Reducing inference latency by 62% across regulated APAC and EMEA jurisdictions",
+        "Structuring zero-trust data governance without stalling engineering velocity",
+        "Unit economics of hybrid GPU clusters vs. token-based API consumption"
+      ],
+      "speaker": {
+        "name": "Dr. Elena Vance",
+        "role": "Chief Technology Officer",
+        "company": "Aetheris Global Systems",
+        "bio": "Former VP of Distributed Infrastructure at a Tier-1 investment bank, leading cloud transformation across 42 countries.",
+        "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+      },
+      "whitepaper": {
+        "title": "2026 Enterprise AI Infrastructure Blueprint",
+        "fileSize": "PDF • 4.2 MB • 28 Pages",
+        "marketoFormId": "1041",
+        "downloadUrl": "#whitepaper-ep01.pdf"
+      }
+    },
+    {
+      "id": "ep-02",
+      "number": "EPISODE 02",
+      "duration": "28 MIN",
+      "publishDate": "OCTOBER 2026",
+      "title": "Boardroom Accountability & Algorithmic Risk Governance",
+      "summary": "Navigating cross-border regulatory divergence across the EU AI Act, UK pro-innovation frameworks, and APAC financial compliance mandates.",
+      "youtubeId": "aqz-KE-bpKQ",
+      "takeaways": [
+        "Implementing real-time audit trails for automated enterprise decision pipelines",
+        "Vendor due diligence checklists for third-party foundation model providers",
+        "Aligning CISO, General Counsel, and Chief Data Officer reporting lines"
+      ],
+      "speaker": {
+        "name": "Marcus Thorne",
+        "role": "Global Head of Technology Risk",
+        "company": "Meridian Capital Partners",
+        "bio": "Advises institutional boards on cyber resilience, operational continuity, and regulatory compliance across London, New York, and Hong Kong.",
+        "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+      },
+      "whitepaper": {
+        "title": "Executive Risk & Compliance Matrix for Automated Systems",
+        "fileSize": "PDF • 3.8 MB • 22 Pages",
+        "marketoFormId": "1042",
+        "downloadUrl": "#whitepaper-ep02.pdf"
+      }
+    },
+    {
+      "id": "ep-03",
+      "number": "EPISODE 03",
+      "duration": "21 MIN",
+      "publishDate": "NOVEMBER 2026",
+      "title": "Modernizing Legacy Core Ledgers Without Operational Downtime",
+      "summary": "A pragmatic playbook for migrating mission-critical transactional workloads off legacy mainframes into event-driven cloud microservices.",
+      "youtubeId": "ScMzIvxBSi4",
+      "takeaways": [
+        "Strangler-fig migration patterns for zero-downtime financial and ERP core systems",
+        "Eliminating hidden technical debt in cross-border settlement workflows",
+        "Measuring ROI during multi-quarter enterprise platform modernization"
+      ],
+      "speaker": {
+        "name": "Kenji Takahashi",
+        "role": "SVP, Core Platform Engineering",
+        "company": "Nippon Logistics & FinTech Corp",
+        "bio": "20+ years architecting high-throughput enterprise platforms handling $180B+ in annual B2B trade volume.",
+        "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+      },
+      "whitepaper": {
+        "title": "Zero-Downtime Core Modernization Architecture Guide",
+        "fileSize": "PDF • 5.1 MB • 34 Pages",
+        "marketoFormId": "1043",
+        "downloadUrl": "#whitepaper-ep03.pdf"
+      }
+    },
+    {
+      "id": "ep-04",
+      "number": "EPISODE 04",
+      "duration": "26 MIN",
+      "publishDate": "NOVEMBER 2026",
+      "title": "The Next Decade of Enterprise Security & Zero-Trust Identity",
+      "summary": "Securing autonomous machine-to-machine workflows, API gateways, and hybrid workforces against next-generation supply chain threats.",
+      "youtubeId": "ysz5S6PUM-U",
+      "takeaways": [
+        "Replacing static API credentials with short-lived cryptographic workload identities",
+        "Securing cross-cloud service meshes behind corporate zero-trust perimeters",
+        "Board-level incident response metrics that matter in 2026 and beyond"
+      ],
+      "speaker": {
+        "name": "Sarah Jenkins",
+        "role": "Chief Information Security Officer",
+        "company": "Vanguard Cloud Defense",
+        "bio": "Former national cybersecurity advisor specializing in critical infrastructure protection and enterprise zero-trust architecture.",
+        "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+      },
+      "whitepaper": {
+        "title": "Zero-Trust Machine Identity & Perimeter Benchmark Report",
+        "fileSize": "PDF • 3.5 MB • 19 Pages",
+        "marketoFormId": "1044",
+        "downloadUrl": "#whitepaper-ep04.pdf"
+      }
+    }
+  ]
+}

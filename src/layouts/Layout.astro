@@ -1,0 +1,106 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  gtmId?: string;
+  linkedinPartnerId?: string;
+  googleAdsId?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&h=630&q=80',
+  gtmId = 'GTM-XXXXXXX',
+  linkedinPartnerId = '1234567',
+  googleAdsId = 'AW-123456789'
+} = Astro.props;
+
+const canonicalURL = Astro.url.href;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / LinkedIn Post Inspector / Meta Sharing Debugger -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Tag Manager (Head Snippet) -->
+    <script is:inline define:vars={{ gtmId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      // Uncomment below when live GTM container ID is provided:
+      /*
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer', gtmId);
+      */
+    </script>
+
+    <!-- Global Conversion Tracking Helper (LinkedIn Insight Tag + Google Ads) -->
+    <script is:inline define:vars={{ linkedinPartnerId, googleAdsId }}>
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(linkedinPartnerId);
+
+      // Unified Conversion Dispatcher called upon Marketo Form onSuccess
+      window.trackWhitepaperConversion = function (episodeId, formId) {
+        console.info('[MarTech Pixel] Firing Conversion Event:', { episodeId, formId });
+
+        // 1. Push to GTM dataLayer
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'whitepaper_lead_submitted',
+          episode_id: episodeId,
+          marketo_form_id: formId
+        });
+
+        // 2. LinkedIn Insight Tag Conversion Event
+        if (typeof window.lintrk === 'function') {
+          window.lintrk('track', { conversion_id: formId });
+        }
+
+        // 3. Google Ads Conversion Event
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'conversion', {
+            send_to: googleAdsId + '/whitepaper_download',
+            value: 1.0,
+            currency: 'USD'
+          });
+        }
+      };
+    </script>
+  </head>
+  <body class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+    <slot />
+  </body>
+</html>

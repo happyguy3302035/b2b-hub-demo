@@ -1,0 +1,309 @@
+---
+import '../styles/marketo-override.css';
+
+interface Props {
+  privacyPolicyUrl?: string;
+}
+
+const { privacyPolicyUrl = '#privacy-policy' } = Astro.props;
+---
+
+<!-- Gated Whitepaper Modal Overlay -->
+<div
+  id="gated-lead-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 overflow-y-auto"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-wp-title"
+>
+  <div class="relative w-full max-w-lg rounded-xl border border-slate-200 bg-white shadow-2xl overflow-hidden my-8">
+    <!-- Top Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#0A0F1C] via-blue-600 to-blue-400"></div>
+
+    <!-- Modal Header -->
+    <div class="flex items-start justify-between border-b border-slate-100 px-6 pt-6 pb-4">
+      <div>
+        <span
+          id="modal-ep-badge"
+          class="inline-block rounded bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-700"
+        >
+          EPISODE 01 WHITEPAPER
+        </span>
+        <h3 id="modal-wp-title" class="mt-2 font-display text-lg font-bold text-slate-900 leading-snug">
+          2026 Enterprise AI Infrastructure Blueprint
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        id="close-gated-modal"
+        aria-label="Close modal"
+        class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="px-6 py-6">
+      <p id="modal-intro-copy" class="text-xs leading-relaxed text-slate-600 mb-5">
+        Complete your corporate details below to unlock immediate access to the full PDF report. Corporate email addresses are required.
+      </p>
+
+      <!--
+        ====================================================================
+        PRODUCTION MARKETO CONTAINER:
+        When client provides Munchkin ID & Form ID, MktoForms2 injects directly
+        into <form id="mktoForm_XXXX"></form> styled by marketo-override.css.
+        Below is a 1:1 DOM-identical Marketo Form Simulator for live demos.
+        ====================================================================
+      -->
+      <div id="marketo-form-container">
+        <form id="simulated-mkto-form" class="mktoForm" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div class="mktoFieldWrap">
+              <label class="mktoLabel" for="FirstName">
+                First Name <span class="mktoAsterix">*</span>
+              </label>
+              <input id="FirstName" name="FirstName" type="text" required placeholder="Alex" class="mktoField" />
+            </div>
+            <div class="mktoFieldWrap">
+              <label class="mktoLabel" for="LastName">
+                Last Name <span class="mktoAsterix">*</span>
+              </label>
+              <input id="LastName" name="LastName" type="text" required placeholder="Chen" class="mktoField" />
+            </div>
+          </div>
+
+          <div class="mktoFormRow">
+            <div class="mktoFieldWrap">
+              <label class="mktoLabel" for="Email">
+                Business Email <span class="mktoAsterix">*</span>
+              </label>
+              <input
+                id="Email"
+                name="Email"
+                type="email"
+                required
+                placeholder="alex.chen@enterprise.com"
+                class="mktoField"
+              />
+              <div id="email-error-box" class="mktoError hidden">
+                <div class="mktoErrorMsg" id="email-error-msg">
+                  Please enter a valid corporate email address (personal domains like @gmail.com are restricted).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div class="mktoFieldWrap">
+              <label class="mktoLabel" for="Company">
+                Company Name <span class="mktoAsterix">*</span>
+              </label>
+              <input id="Company" name="Company" type="text" required placeholder="Global Tech Holdings" class="mktoField" />
+            </div>
+            <div class="mktoFieldWrap">
+              <label class="mktoLabel" for="Title">
+                Job Title <span class="mktoAsterix">*</span>
+              </label>
+              <input id="Title" name="Title" type="text" required placeholder="VP of Engineering" class="mktoField" />
+            </div>
+          </div>
+
+          <!-- Mandatory PDPO / GDPR Privacy Consent Checkbox -->
+          <div class="mktoFormRow">
+            <div class="mktoCheckboxList">
+              <input id="PrivacyConsent" name="PrivacyConsent" type="checkbox" required />
+              <label for="PrivacyConsent">
+                I agree to the processing of my business contact details in accordance with the
+                <a href={privacyPolicyUrl} class="text-blue-600 underline hover:text-blue-800">Privacy Policy</a>
+                and consent to receive the requested whitepaper. <span class="mktoAsterix">*</span>
+              </label>
+            </div>
+            <div id="consent-error-box" class="mktoError hidden">
+              <div class="mktoErrorMsg">Please accept the Privacy Policy to proceed.</div>
+            </div>
+          </div>
+
+          <div class="mktoButtonRow">
+            <span class="mktoButtonWrap">
+              <button type="submit" class="mktoButton">
+                Unlock &amp; Download Whitepaper
+              </button>
+            </span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Post-Submission Success & Direct Download State -->
+      <div id="gated-success-state" class="hidden text-center py-6">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="mt-4 font-display text-lg font-bold text-slate-900">
+          Whitepaper Unlocked
+        </h4>
+        <p class="mt-1.5 text-xs text-slate-600 max-w-sm mx-auto">
+          Thank you. Your conversion event has been recorded and your executive brief is ready for download.
+        </p>
+        <div class="mt-6">
+          <a
+            id="direct-pdf-download-link"
+            href="#download-ready"
+            class="inline-flex items-center justify-center gap-2 rounded bg-blue-600 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-blue-700 transition-colors"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download PDF Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Security Note -->
+    <div class="border-t border-slate-100 bg-slate-50 px-6 py-3 flex items-center justify-between text-[11px] text-slate-500">
+      <span>256-bit TLS Encrypted Submission</span>
+      <span id="modal-form-id-indicator" class="font-mono text-slate-400">Form ID: #1041</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('gated-lead-modal');
+    const closeBtn = document.getElementById('close-gated-modal');
+    const openTriggers = document.querySelectorAll('[data-open-gated-modal]');
+
+    const badgeEl = document.getElementById('modal-ep-badge');
+    const titleEl = document.getElementById('modal-wp-title');
+    const formIdIndicator = document.getElementById('modal-form-id-indicator');
+
+    const formContainer = document.getElementById('marketo-form-container');
+    const introCopy = document.getElementById('modal-intro-copy');
+    const successState = document.getElementById('gated-success-state');
+    const form = document.getElementById('simulated-mkto-form');
+
+    const emailInput = document.getElementById('Email');
+    const emailErrorBox = document.getElementById('email-error-box');
+    const emailErrorMsg = document.getElementById('email-error-msg');
+    const consentInput = document.getElementById('PrivacyConsent');
+    const consentErrorBox = document.getElementById('consent-error-box');
+
+    let activeEpisodeId = 'ep-01';
+    let activeFormId = '1041';
+
+    // Blocked Personal Email Domains (B2B Lead Quality Enforcement)
+    const blockedDomains = [
+      'gmail.com',
+      'yahoo.com',
+      'hotmail.com',
+      'outlook.com',
+      'icloud.com',
+      'aol.com',
+      'qq.com',
+      '163.com',
+      '126.com',
+      'protonmail.com'
+    ];
+
+    function openModal(trigger) {
+      activeEpisodeId = trigger.getAttribute('data-episode-id') || 'ep-01';
+      const epNum = trigger.getAttribute('data-episode-number') || 'EPISODE 01';
+      const wpTitle = trigger.getAttribute('data-wp-title') || 'Executive Whitepaper';
+      activeFormId = trigger.getAttribute('data-form-id') || '1041';
+
+      if (badgeEl) badgeEl.textContent = `${epNum} WHITEPAPER`;
+      if (titleEl) titleEl.textContent = wpTitle;
+      if (formIdIndicator) formIdIndicator.textContent = `MktoForm ID: #${activeFormId}`;
+
+      // Reset form & success states
+      form?.reset();
+      emailErrorBox?.classList.add('hidden');
+      consentErrorBox?.classList.add('hidden');
+      formContainer?.classList.remove('hidden');
+      introCopy?.classList.remove('hidden');
+      successState?.classList.add('hidden');
+
+      modal?.classList.remove('hidden');
+      modal?.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal?.classList.add('hidden');
+      modal?.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    openTriggers.forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn));
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal?.classList.contains('hidden')) closeModal();
+    });
+
+    // Form Validation & Conversion Event Hook
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      // 1. Validate Corporate Email
+      const emailVal = (emailInput?.value || '').trim().toLowerCase();
+      const emailParts = emailVal.split('@');
+      if (emailParts.length !== 2 || !emailParts[1].includes('.')) {
+        if (emailErrorMsg) emailErrorMsg.textContent = 'Please enter a valid corporate email address.';
+        emailErrorBox?.classList.remove('hidden');
+        isValid = false;
+      } else if (blockedDomains.includes(emailParts[1])) {
+        if (emailErrorMsg) {
+          emailErrorMsg.textContent = `Personal email domains (@${emailParts[1]}) are not permitted. Please use your corporate email.`;
+        }
+        emailErrorBox?.classList.remove('hidden');
+        isValid = false;
+      } else {
+        emailErrorBox?.classList.add('hidden');
+      }
+
+      // 2. Validate Required Fields
+      const firstName = document.getElementById('FirstName')?.value.trim();
+      const lastName = document.getElementById('LastName')?.value.trim();
+      const company = document.getElementById('Company')?.value.trim();
+      const title = document.getElementById('Title')?.value.trim();
+      if (!firstName || !lastName || !company || !title) {
+        isValid = false;
+        form.reportValidity();
+      }
+
+      // 3. Validate PDPO / GDPR Consent
+      if (!consentInput?.checked) {
+        consentErrorBox?.classList.remove('hidden');
+        isValid = false;
+      } else {
+        consentErrorBox?.classList.add('hidden');
+      }
+
+      if (!isValid) return;
+
+      // 4. Fire Conversion Pixels (LinkedIn Insight Tag + Google Ads + GTM)
+      if (typeof window.trackWhitepaperConversion === 'function') {
+        window.trackWhitepaperConversion(activeEpisodeId, activeFormId);
+      }
+
+      // 5. Switch Modal to Unlocked Download State
+      formContainer?.classList.add('hidden');
+      introCopy?.classList.add('hidden');
+      successState?.classList.remove('hidden');
+    });
+  });
+</script>

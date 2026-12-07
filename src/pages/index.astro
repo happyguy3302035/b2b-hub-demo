@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import VideoHub from '../components/VideoHub.astro';
+import SpeakersSection from '../components/SpeakersSection.astro';
+import WhitepaperGrid from '../components/WhitepaperGrid.astro';
+import GatedModal from '../components/GatedModal.astro';
+import Footer from '../components/Footer.astro';
+
+import campaignData from '../data/episodes.json';
+
+const { campaign, episodes } = campaignData;
+---
+
+<Layout
+  title={`${campaign.title} | Executive Interview Series`}
+  description={campaign.subtitle}
+  gtmId={campaign.gtmId}
+  linkedinPartnerId={campaign.linkedinPartnerId}
+  googleAdsId={campaign.googleAdsId}
+>
+  <Navbar />
+
+  <main>
+    <Hero
+      eyebrow={campaign.eyebrow}
+      title={campaign.title}
+      subtitle={campaign.subtitle}
+    />
+
+    <VideoHub episodes={episodes} />
+
+    <SpeakersSection episodes={episodes} />
+
+    <WhitepaperGrid episodes={episodes} />
+  </main>
+
+  <GatedModal privacyPolicyUrl={campaign.privacyPolicyUrl} />
+
+  <Footer />
+</Layout>
