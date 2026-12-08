@@ -14,11 +14,12 @@ const SECURITY_HEADERS = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Content-Security-Policy": [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://snap.licdn.com https://connect.facebook.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' https://images.unsplash.com https://www.googletagmanager.com data:",
-    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com",
+    "img-src 'self' https: data:",
+    "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
+    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://px.ads.linkedin.com",
     "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self'"
@@ -46,7 +47,10 @@ function applySecurityHeaders(response, extraHeaders = {}) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-
+    if (url.protocol === "http:") {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     // 1. 回應 /sitemap.xml
     if (url.pathname === "/sitemap.xml") {
       if (request.method !== "GET" && request.method !== "HEAD") {
